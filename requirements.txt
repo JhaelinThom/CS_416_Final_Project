@@ -1,0 +1,12 @@
+asgiref
+certifi
+charset-normalizer
+crispy-bootstrap5
+Django
+django-crispy-forms
+idna
+pillow
+requests
+sqlparse
+tzdata
+urllib3
