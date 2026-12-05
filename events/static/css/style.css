@@ -1,0 +1,44 @@
+:root {
+    --bs-body-font-family: "Gentium Book Plus", serif;
+}
+
+h1 {
+    font-size: 20px;
+}
+
+h2 {
+    font-family: "Quicksand", sans-serif;
+}
+
+h4 {
+    font-size: 24px;
+}
+
+#eventCount {
+    font-size: 24px;
+    margin-bottom: 4px;
+    color: teal;
+}
+
+#alertBox {
+    text-align: left;
+}
+
+.location-text {
+    color: cadetblue;
+    font-size: 16px;
+
+}
+
+.location-text:hover {
+    color: darkcyan;
+
+}
+
+.profile-page  {
+    background-color: darkolivegreen;
+
+}
+[data-bs-theme="dark"] .profile-page {
+    background-color: #420909;
+}

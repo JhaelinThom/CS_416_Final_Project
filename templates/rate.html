@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags crispy_forms_filters %}
+{% block content %}
+    <h1>Rate an Event</h1>
+
+
+
+    <form  method="post">
+        {% csrf_token %}
+        {{ form.event_id }}
+        {{ form.event_name }}
+
+        <h4>{{ form.event_name.value }}</h4>
+
+        <div class="row">
+            <div class="col">
+                {{ form.score | as_crispy_field }}
+                {{ form.comment| as_crispy_field }}
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-info my-2 p-2">Submit Rating</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Jhaelin's Place{% endblock %}
+
+{% block layout %}
+
+    <div class="container-fluid text-center bg-dark p-4">
+        <h2 class="fw-bolder text-white">Quickly find conventions near you!</h2>
+        <button id="toggle" type="button">Toggle Dark Mode</button>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-6 mt-4">
+                <form method="get" action="{% url 'events' %}">
+                    <div class="input-group">
+                        <input type="text" class="form-control" list="datalistOptions" name="genre" id="genreInput"
+                               value="{{ genre }}" placeholder="Type of convention (e.g., anime, comic, gaming"
+                               aria-label="Type of convention">
+                        <datalist id="datalistOptions">
+                            <option value="Anime">
+                            <option value="Gaming">
+                            <option value="Comic">
+                            <option value="Horror">
+                            <option value="Sci-Fi">
+                            <option value="Pop Culture">
+                        </datalist>
+
+                        <input type="text" class="form-control" name="city" id="cityInput"
+                               value="{{ city }}" placeholder="Enter a city e.g., Hartford" aria-label="City">
+                        <button class="btn btn-primary" type="submit" id="searchBtn">SEARCH</button>
+                    </div>
+                </form>
+
+                {% if error %}
+                    <div class="alert alert-danger mt-4" role="alert">{{ error }}</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    {% if searched %}
+        <div class="container bg-body p-3 shadow-lg my-3">
+            {% if events %}
+                <p id="eventCount" class="fw-semibold">{{ events|length }} events found</p>
+                <div class="row">
+                    {% for event in events %}
+                        <div class="mb-3">
+                            <div class="card shadow-sm">
+                                <div class="row g-0 align-items-center">
+                                    <div class="col-md-4">
+                                        {% if event.image %}
+                                            <img src="{{ event.image }}"
+                                                 class="rounded-start w-100 h-100 object-fit-cover"
+                                                 alt="{{ event.name }}">
+                                        {% endif %}
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between">
+                                                <h3 class="card-title">{{ event.name }}</h3>
+                                                <div class="text-end text-primary-emphasis">
+                                                    <div class="fw-semibold fs-4">{{ event.date }}</div>
+                                                    <div class="fw-semibold fs-5">{{ event.time }}</div>
+                                                    <a href="{{ event.url }}"
+                                                       class="btn btn-outline-primary btn-sm mt-1">
+                                                        <i class="bi bi-ticket-perforated"></i> Find tickets
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <h4 class="text-secondary fw-light mb-2">
+                                                <i class="bi bi-geo-alt-fill"></i> {{ event.venue }}
+                                            </h4>
+                                            <p class="card-text small mx-2">
+                                                <a href="https://www.google.com/maps/search/?api=1&query={{ event.venue|urlencode }}%20{{ event.address|urlencode }}%20{{ event.city|urlencode }}"
+                                                   target="_blank" rel="noopener"
+                                                   class="location-text text-decoration-none">
+                                                    {% if event.address %}{{ event.address }}<br>{% endif %}
+                                                    {{ event.city }}{% if event.state %}, {{ event.state }}{% endif %}
+                                                </a>
+                                            </p>
+
+                                            {# --- rating section --- #}
+                                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                                <div>
+                                                    {% if event.avg_rating %}
+                                                        <i class="bi bi-star-fill text-warning"></i>
+                                                        <span class="fw-semibold">{{ event.avg_rating|floatformat:1 }}</span>
+                                                        <span class="text-muted small">({{ event.rating_count }} rating{{ event.rating_count|pluralize }})</span>
+                                                    {% else %}
+                                                        <span class="text-muted small">No ratings yet</span>
+                                                    {% endif %}
+                                                </div>
+                                                <a href="{% url 'rate' %}?event_id={{ event.id }}&event_name={{ event.name|urlencode }}"
+                                                   class="btn btn-outline-secondary btn-sm">
+                                                    <i class="bi bi-star"></i> Rate this event
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="mb-0">Sorry... No results were found for the entered search term and city.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block scripts %}
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"></script>
+    <script src="{% static 'js/ticketmaster.js' %}"></script>
+{% endblock %}
