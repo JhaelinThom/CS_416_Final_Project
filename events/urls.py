@@ -16,6 +16,7 @@ Including another URLconf
 """
 from django.urls import path
 from . import views
+from django.views.generic import RedirectView
 
 urlpatterns = [
     path('events/', views.check_events, name='events'),
@@ -26,5 +27,7 @@ urlpatterns = [
     path("ratings/<int:pk>/edit/)", views.edit_rating, name="edit_rating"),
     path("ratings/<int:pk>/delete/)", views.delete_rating, name="delete_rating"),
     path("profile/", views.profile, name="profile"),
+    path('', RedirectView.as_view(pattern_name='events'), name='home'),
+    path('events/', views.check_events, name='events')
 ]
 
