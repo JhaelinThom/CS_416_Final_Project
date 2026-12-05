@@ -24,10 +24,9 @@ urlpatterns = [
     path("register/", views.register_view, name="register"),
     path("login/", views.login_view, name="login"),
     path("logout/", views.logout_view, name="logout"),
-    path("ratings/<int:pk>/edit/)", views.edit_rating, name="edit_rating"),
-    path("ratings/<int:pk>/delete/)", views.delete_rating, name="delete_rating"),
+    path("ratings/<int:pk>/edit/", views.edit_rating, name="edit_rating"),
+    path("ratings/<int:pk>/delete/", views.delete_rating, name="delete_rating"),
     path("profile/", views.profile, name="profile"),
     path('', RedirectView.as_view(pattern_name='events'), name='home'),
-    path('events/', views.check_events, name='events')
 ]
 
